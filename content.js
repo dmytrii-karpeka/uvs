@@ -45,7 +45,7 @@ uk: {
     ["Разово від 100 грн", "Ви крутите колесо подарунків на нашому стенді.", "Зробити разовий донат", U.mono]
   ],
   monoShow: "Покажіть нам підтвердження на стенді, і ми одразу віддамо подарунок.",
-  roadTitle: "Що заберете із собою?",
+  roadTitle: "З чого почнемо?",
   order: ["people", "crisis", "team", "rest", "youth", "open", "donor"],
   stops: {
     people: { icon: 597, name: "Знайти волонтерів", text: "Волонтерська Платформа поєднує організації з людьми, які готові допомагати. Цього року її відвідали 160 000 людей.",
@@ -111,7 +111,7 @@ en: {
     ["Once, from UAH 100", "You spin the gift wheel at our stand.", "Make a one-time donation", U.mono]
   ],
   monoShow: "Show us the confirmation at our stand to get your gift.",
-  roadTitle: "What will you take away?",
+  roadTitle: "Where shall we start?",
   order: ["donor", "crisis", "people", "team", "rest", "youth", "open"],
   stops: {
     donor: { icon: 591, name: "Partner with us", text: "In 2026, 160,000 people visited the Volunteer Platform, 817 schools ran volunteering lessons, and 600+ local government representatives completed our training. Talk to us at the stand or write to us about a partnership.",

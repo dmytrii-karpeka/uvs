@@ -34,7 +34,7 @@ uk: {
   skip: "Одразу до карти", next: "Далі", replay: "Переглянути вступ ще раз", close: "Закрити", otherLang: "EN",
   stories: [
     ["Одна людина|може багато", "Проведіть пальцем по фігурах."],
-    ["А 140 людей|ще більше", "Узимку 2026 року в Деснянському районі Києва зникли світло й тепло. Волонтерська Платформа залучила 140+ людей, які допомагали на пунктах обігріву й розвозили гарячі обіди."],
+    ["А 160 000|ще більше", "Стільки людей відвідали Волонтерську Платформу у 2026 році. Узимку, коли в Деснянському районі Києва зникли світло й тепло, вона залучила 140+ волонтерів і волонтерок."],
     ["Підтримуємо тих,|хто підтримує|інших", "Українська Волонтерська Служба навчає, об'єднує й підтримує волонтерів та організації з 2017 року."]
   ],
   start: "Відкрити карту",
@@ -100,7 +100,7 @@ en: {
   skip: "Go to the map", next: "Next", replay: "Watch the intro again", close: "Close", otherLang: "УКР",
   stories: [
     ["One person|can do a lot", "Run your finger across the shapes."],
-    ["140 people|can do even more", "In winter 2026, Kyiv's Desnianskyi district lost power and heating. The Volunteer Platform brought in 140+ people, who helped at warming points and delivered hot meals."],
+    ["160,000|can do even more", "That's how many people visited the Volunteer Platform in 2026. In winter, when Kyiv's Desnianskyi district lost power and heating, it brought in 140+ volunteers."],
     ["We support those|who support|others", "Since 2017, the Ukrainian Volunteer Service has trained, connected and supported volunteers and organisations."]
   ],
   start: "Open the map",

@@ -34,12 +34,17 @@ uk: {
   skip: "Одразу до карти", next: "Далі", replay: "Переглянути вступ ще раз", close: "Закрити", otherLang: "EN",
   stories: [
     ["Одна людина|може багато", "Проведіть пальцем по фігурах."],
-    ["А пліч-о-пліч|вистоїмо", "Узимку 2026 року в Деснянському районі Києва зникли світло й тепло. Волонтерська Платформа залучила 140+ людей, які допомагали на пунктах обігріву й розвозили гарячі обіди."],
-    ["Ми опора|для тих,|хто допомагає", "Українська Волонтерська Служба навчає, об'єднує й підтримує волонтерів та організації з 2017 року."]
+    ["А 140 людей|ще більше", "Узимку 2026 року в Деснянському районі Києва зникли світло й тепло. Волонтерська Платформа залучила 140+ людей, які допомагали на пунктах обігріву й розвозили гарячі обіди."],
+    ["Підтримуємо тих,|хто підтримує|інших", "Українська Волонтерська Служба навчає, об'єднує й підтримує волонтерів та організації з 2017 року."]
   ],
   start: "Відкрити карту",
   nav: { road: "Карта", bingo: "Бінго", card: "Візитка", ads: "Дошка", us: "Контакти" },
-  mono: "Монобаза", monoUrl: U.mono,
+  mono: "Монобаза", monoTitle: "Підтримати УВС",
+  monoWays: [
+    ["Щомісяця від 100 грн", "Даруємо пакунок: «Газету добрих новин», стікерпак і листівку.", "Оформити щомісячну підтримку", U.monoSub],
+    ["Разово від 100 грн", "Ви крутите колесо подарунків на нашому стенді.", "Зробити разовий донат", U.mono]
+  ],
+  monoShow: "Покажіть нам підтвердження на стенді, і ми одразу віддамо подарунок.",
   roadTitle: "Що заберете із собою?",
   order: ["people", "crisis", "team", "rest", "youth", "open", "donor"],
   stops: {
@@ -58,7 +63,7 @@ uk: {
     open: { icon: 472, name: "Прийти у «Відкриті»", text: "Волонтерський простір у Львові: коворкінг, навчання, зустрічі й зали для ваших подій. Вул. Єфремова, 37. Пн–Сб, 10:00–20:00.",
       links: [["Про простір «Відкриті»", U.open], ["«Відкриті» в Instagram", U.igOpen], ["Написати команді простору", "mailto:vidkryti@volunteer.country"]] },
     donor: { icon: 591, name: "Підтримати рух", text: "Монобаза допомагає нам працювати навіть тоді, коли багато невизначеності. Вона запрацювала в серпні 2026 року, і зараз нас щомісяця підтримують 44 людини. Про партнерство поговоріть із нами на стенді або напишіть.",
-      links: [["Підтримувати щомісяця на Монобазі", U.monoSub], ["Зробити разовий донат", U.mono], ["Написати про партнерство", U.mail], ["Проєкт «Близькі»", U.blyzki]] }
+      links: [["Підтримати й отримати подарунок", "#mono"], ["Написати про партнерство", U.mail], ["Проєкт «Близькі»", U.blyzki]] }
   },
   bingoTitle: "Бінго", bingoHint: "Торкніться клітинки, щоб побачити завдання.",
   bingoRow: "Рядок готовий! Підійдіть до нас по передбачення.", bingoAll: "Усі 16! Забирайте передбачення й стікер.",
@@ -67,7 +72,7 @@ uk: {
     ["Мапа", "Позначте на мапі свій регіон"], ["Регіон", "Подивіться на ВП, хто шукає волонтерів у вашому регіоні", U.vp],
     ["3 виклики", "Назвіть 3 найбільші виклики у залученні волонтерів"], ["Відкриті", "Дізнайтеся, що пропонує волонтерський простір «Відкриті» у Львові", U.open],
     ["Цифра", "Знайдіть у звіті УВС цифру, яка вас здивувала"], ["Сторіс", "Опублікуйте сторіс про стенд УВС і позначте УВС", U.ig],
-    ["Контакт", "Залиште контакт своєї організації", "#card"], ["Донат", "Задонатьте від 100 грн на Монобазу УВС", U.mono],
+    ["Контакт", "Залиште контакт своєї організації", "#card"], ["Донат", "Задонатьте від 100 грн на Монобазу УВС", "#mono"],
     ["3 кити", "Знайдіть трьох китів, на яких тримаються наші ретрити в методології", U.retreats], ["Роль", "Знайдіть на інфографіці роль волонтерів із Платформи під час реагування"],
     ["Подяка", "Розкажіть, як ваша організація дякує волонтерам"], ["Курс", "Відскануйте QR і приєднайтесь до онлайн-курсу «Точка реагування»", U.course],
     ["База", "Дізнайтеся про базу волонтерів екстреного реагування", "#crisis"], ["Програма", "Знайдіть картку програми для вашої команди", "#road"],
@@ -95,17 +100,22 @@ en: {
   skip: "Go to the map", next: "Next", replay: "Watch the intro again", close: "Close", otherLang: "УКР",
   stories: [
     ["One person|can do a lot", "Run your finger across the shapes."],
-    ["Side by side|we stand strong", "In winter 2026, Kyiv's Desnianskyi district lost power and heating. The Volunteer Platform brought in 140+ people, who helped at warming points and delivered hot meals."],
-    ["We support|the people|who help", "Since 2017, the Ukrainian Volunteer Service has trained, connected and supported volunteers and organisations."]
+    ["140 people|can do even more", "In winter 2026, Kyiv's Desnianskyi district lost power and heating. The Volunteer Platform brought in 140+ people, who helped at warming points and delivered hot meals."],
+    ["We support those|who support|others", "Since 2017, the Ukrainian Volunteer Service has trained, connected and supported volunteers and organisations."]
   ],
   start: "Open the map",
   nav: { road: "Map", bingo: "Bingo", card: "My card", ads: "Board", us: "Contacts" },
-  mono: "Monobase", monoUrl: U.mono,
+  mono: "Monobase", monoTitle: "Support UVS",
+  monoWays: [
+    ["Monthly, from UAH 100", "You get a gift pack: our Good News Newspaper, a sticker pack and a postcard.", "Set up monthly support", U.monoSub],
+    ["Once, from UAH 100", "You spin the gift wheel at our stand.", "Make a one-time donation", U.mono]
+  ],
+  monoShow: "Show us the confirmation at our stand to get your gift.",
   roadTitle: "What will you take away?",
   order: ["donor", "crisis", "people", "team", "rest", "youth", "open"],
   stops: {
     donor: { icon: 591, name: "Partner with us", text: "In 2026, 160,000 people visited the Volunteer Platform, 817 schools ran volunteering lessons, and 600+ local government representatives completed our training. Talk to us at the stand or write to us about a partnership.",
-      links: [["Write to us about a partnership", U.mail], ["About UVS", U.aboutEn], ["Give monthly on Monobase", U.monoSub], ["Give once", U.mono]] },
+      links: [["Write to us about a partnership", U.mail], ["About UVS", U.aboutEn], ["Support UVS and get a gift", "#mono"]] },
     crisis: { icon: 602, name: "Respond to a crisis", text: "Our emergency response system connects organisations with trained volunteers.",
       steps: ["A coordinator submits a request through the chatbot.", "UVS circulates it through local channels and by SMS to registered volunteers.", "Volunteers receive the details and the coordinator's contact.", "Volunteers contact the coordinator and join the response."],
       after: "Volunteers complete training and screening before they join the Emergency Response Volunteer Database.",
@@ -128,7 +138,7 @@ en: {
     ["Map", "Mark your region on the map"], ["Region", "See who is looking for volunteers in your region on the Platform", U.vp],
     ["3 challenges", "Name your 3 biggest challenges in engaging volunteers"], ["Vidkryti", "Find out what the Vidkryti volunteer space in Lviv offers", U.open],
     ["Number", "Find a number in the UVS report that surprises you"], ["Story", "Post a story about the UVS stand and tag UVS", U.ig],
-    ["Contact", "Leave your organisation's contact details", "#card"], ["Donate", "Donate UAH 100 or more on the UVS Monobase", U.mono],
+    ["Contact", "Leave your organisation's contact details", "#card"], ["Donate", "Donate UAH 100 or more on the UVS Monobase", "#mono"],
     ["3 pillars", "Find the three pillars of our retreats in the methodology", U.retreats], ["Role", "Find the role of Platform volunteers on the emergency response infographic"],
     ["Thanks", "Tell us how your organisation thanks its volunteers"], ["Course", "Scan the QR code and join the “Point of Reaction” course", U.course],
     ["Database", "Learn about the Emergency Response Volunteer Database", "#crisis"], ["Card", "Find a programme card for your team", "#road"],

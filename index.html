@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3C50F5">
+<meta name="robots" content="noindex">
+<title>УВС на Форумі</title>
+<link rel="icon" href="assets/g591.svg" type="image/svg+xml">
+<link rel="preload" href="assets/NAMU-1850.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:NAMU;src:url(assets/NAMU-1850.ttf);font-display:swap}
+@font-face{font-family:Montserrat;font-weight:500;src:url(assets/montserrat-cyrillic-500.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Montserrat;font-weight:500;src:url(assets/montserrat-latin-500.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC;font-display:swap}
+@font-face{font-family:Montserrat;font-weight:700;src:url(assets/montserrat-cyrillic-700.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Montserrat;font-weight:700;src:url(assets/montserrat-latin-700.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC;font-display:swap}
+:root{--b:#3C50F5;--l:#6394F2;--y:#FDDA24;--k:#000;--w:#fff;--pad:18px;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--w);color:var(--k);font:500 15px/1.4 Montserrat,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2{font-family:NAMU,Montserrat,sans-serif;font-weight:400;line-height:1.02}
+
+/* вступ */
+#intro{position:fixed;inset:0;z-index:10;touch-action:none;user-select:none;-webkit-user-select:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .bars{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:var(--pad);right:var(--pad);display:flex;gap:6px;pointer-events:none}
+#intro .bars i{flex:1;height:4px;background:color-mix(in srgb,currentColor 28%,transparent)}
+#intro .bars b{display:block;height:100%;width:0;background:currentColor}
+#intro .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + 96px);pointer-events:none}
+#intro h1{font-size:clamp(30px,9.4vw,52px);margin-bottom:14px}
+#intro h1 span{display:block}
+#intro h1 span:nth-child(2){padding-left:.55em}
+#intro h1 span:nth-child(3){padding-left:1.1em}
+#intro p{font-size:16px;max-width:34ch}
+#intro .act{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + 22px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+#intro .act button{min-height:52px}
+#skip{text-decoration:underline;text-underline-offset:4px;padding-right:12px}
+#next{background:var(--k);color:var(--w);font-weight:700;padding:0 26px}
+
+/* хаб: один екран */
+#hub{height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 8px}
+#logo{display:block;margin-right:auto}
+#logo img{display:block;height:32px}
+#lang{min-width:44px;min-height:44px;font-weight:700}
+#mono{background:var(--y);font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 14px}
+main{position:relative;min-height:0}
+.pane{position:absolute;inset:0;padding:4px var(--pad) 10px;overflow:auto;display:flex;flex-direction:column}
+.pane h2{font-size:clamp(26px,7.6vw,36px);margin:2px 0 8px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--b);color:var(--w);padding-bottom:env(safe-area-inset-bottom)}
+nav button{min-height:56px;font-weight:700;font-size:12.5px}
+nav button[aria-current=page]{background:var(--y);color:var(--k)}
+nav button:focus-visible{outline-color:var(--y);outline-offset:-4px}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;background:var(--b);color:var(--w);font-weight:700;padding:8px 16px;text-align:center;text-decoration:none}
+.big[disabled]{opacity:.6}
+.err{font-weight:700;background:var(--y);padding:8px 10px;margin:8px 0}
+
+/* дорожня карта */
+#track{position:relative;flex:1;min-height:340px}
+#track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rail{fill:none;stroke:var(--l);stroke-width:14}
+.stop{position:absolute;width:42%;transform:translate(-50%,-22px);text-align:center;font-weight:700;font-size:13.5px;line-height:1.2;min-height:76px}
+.stop img{display:block;width:44px;height:44px;margin:0 auto 6px;background:var(--w)}
+.stop:active img{transform:scale(.92)}
+
+/* бінго */
+#grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(62px,1fr);gap:5px;flex:1;min-height:270px;max-height:460px}
+#grid button{border:2px solid var(--y);font-weight:700;font-size:12px;line-height:1.15;padding:3px;overflow-wrap:anywhere}
+#grid button[aria-pressed=true]{background:var(--y) url(assets/g591.svg) center/70% no-repeat;background-color:var(--b);border-color:var(--b);color:var(--k)}
+.hint{margin-bottom:8px}
+
+/* візитка */
+#cardForm{display:flex;flex-direction:column;gap:10px}
+.vcard{position:relative;background:var(--y);padding:14px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;overflow:hidden}
+.vcard::after{content:"";position:absolute;right:0;top:0;width:54px;height:54px;background:var(--b);border-radius:0 0 0 54px;pointer-events:none}
+.vcard label{display:block;font-size:12px;font-weight:700}
+.vcard label.full{grid-column:1/-1}
+.vcard label.first{padding-right:52px}
+.vcard input{display:block;width:100%;min-height:36px;border:0;border-bottom:2px solid var(--k);background:transparent;font-size:16px;font-weight:700;padding:2px 0;outline-offset:0}
+.vcard input[name=name]{font:400 21px/1.2 NAMU,Montserrat,sans-serif}
+.consent{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:12.5px;line-height:1.35}
+.consent input{width:26px;height:26px;accent-color:var(--b)}
+.trap{position:absolute;left:-9999px}
+.ok{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.ok img{width:92px;height:92px}
+.ok button{min-height:48px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+
+/* дошка */
+.kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+.kinds button{min-height:44px;border:2px solid var(--k);font-weight:700}
+.kinds button[aria-pressed=true]{background:var(--k);color:var(--w)}
+.note{background:#FCF3C5;transform:rotate(-1.2deg);margin:4px 2px 18px;padding:14px 14px 0}
+.note b{font:400 24px/1 NAMU,Montserrat,sans-serif}
+.note textarea{display:block;width:100%;height:84px;resize:none;border:0;background:transparent;font-size:18px;font-weight:700;line-height:1.3;padding:6px 0}
+.tear{display:grid;grid-template-columns:repeat(8,1fr);margin:0 -14px;border-top:2px dashed var(--k)}
+.tear i{height:54px;border-right:2px dashed var(--k);display:grid;place-items:center;font:700 12px/1 Montserrat,sans-serif;writing-mode:vertical-rl}
+.tear i:last-child{border:0}
+.tear i:nth-child(3){transform:rotate(7deg) translateY(3px);transform-origin:top}
+.tear i:nth-child(6){visibility:hidden}
+
+/* контакти */
+.links{list-style:none;padding:0}
+.links a{display:flex;align-items:center;min-height:48px;font-weight:700;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:4px;text-underline-offset:5px}
+#replay{min-height:48px;text-align:left;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+
+/* аркуш із деталями */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:86dvh;background:var(--w);color:var(--k);overflow:auto}
+dialog::backdrop{background:rgba(60,80,245,.82)}
+dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40%)}}
+.sheet{padding:16px var(--pad) calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:12px}
+.sheet .top{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center}
+.sheet .top img{width:52px;height:52px;display:block}
+.sheet h2{font-size:25px}
+.sheet .x{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.sheet ol{padding-left:24px;display:grid;gap:6px}
+.sheet ol li::marker{font-weight:700}
+.sheet .more{display:flex;flex-direction:column}
+@media (max-height:620px){
+  .pane h2{font-size:24px;margin-bottom:4px}.stop img{width:36px;height:36px;margin-bottom:4px}.stop{font-size:12.5px;transform:translate(-50%,-18px)}
+  nav button{min-height:50px}header{padding-bottom:4px}#track{min-height:310px}.note textarea{height:62px}
+}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<section id="intro" hidden>
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="txt" aria-live="polite"><h1 id="sT"></h1><p id="sP"></p></div>
+  <div class="act"><button id="skip"></button><button id="next"></button></div>
+</section>
+
+<div id="hub">
+  <header>
+    <a id="logo" target="_blank" rel="noopener"><img alt=""></a>
+    <button id="lang"></button>
+    <a id="mono" target="_blank" rel="noopener"></a>
+  </header>
+  <main>
+    <section class="pane" data-p="road"><h2 data-t="roadTitle"></h2>
+      <div id="track"><svg aria-hidden="true"><path id="rail"/><image id="rider" href="assets/heart.svg" width="34" height="34"/></svg><div id="stops"></div></div>
+    </section>
+    <section class="pane" data-p="bingo" hidden><h2 data-t="bingoTitle"></h2><p class="hint" id="bHint" aria-live="polite"></p><div id="grid"></div></section>
+    <section class="pane" data-p="card" hidden>
+      <form id="cardForm" novalidate>
+        <h2 data-t="cardTitle" style="margin-bottom:0"></h2>
+        <div class="vcard">
+          <label class="full first"><span data-f="name"></span><input name="name" autocomplete="name" maxlength="120" required></label>
+          <label class="full"><span data-f="email"></span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required></label>
+          <label><span data-f="org"></span><input name="org" autocomplete="organization" maxlength="160"></label>
+          <label><span data-f="city"></span><input name="city" list="cities" autocomplete="off" maxlength="60" required></label>
+        </div>
+        <datalist id="cities"></datalist>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="consent"><input type="checkbox" name="consent"><span data-t="consent"></span></label>
+        <p class="err" id="cErr" role="alert" hidden></p>
+        <button class="big" id="cSend" data-t="send"></button>
+      </form>
+      <div class="ok" id="cOk" hidden><img src="assets/g591.svg" alt=""><h2 id="okT"></h2><p id="okP" role="status"></p><button id="cAgain" data-t="again"></button></div>
+    </section>
+    <section class="pane" data-p="ads" hidden>
+      <h2 data-t="adsTitle"></h2>
+      <form id="adForm" novalidate><p class="hint" data-t="adsHint"></p>
+        <div class="kinds" id="kinds"></div>
+        <div class="note"><b id="kind"></b><textarea name="text" id="adText" maxlength="115"></textarea><div class="tear" aria-hidden="true"></div></div>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="err" id="aErr" role="alert" hidden></p>
+        <button class="big" id="aSend" data-t="adSend"></button>
+      </form>
+      <div class="ok" id="aOk" hidden><img src="assets/g599.svg" alt=""><p role="status" data-t="adSent"></p><button id="aAgain" data-t="adAgain"></button></div>
+    </section>
+    <section class="pane" data-p="us" hidden><h2 data-t="usTitle"></h2><ul class="links" id="us"></ul><button id="replay" data-t="replay"></button></section>
+  </main>
+  <nav id="nav"></nav>
+</div>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="sheet">
+  <div class="top"><img id="dI" alt=""><h2 id="dT"></h2><button class="x" id="dX"></button></div>
+  <div id="dB" style="display:contents"></div>
+</div></dialog>
+
+<script src="config.js"></script>
+<script src="cities.js"></script>
+<script src="content.js"></script>
+<script src="intro.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("uvs_" + k)) ?? d; } catch { return d; } },
+                set(k, v) { try { localStorage.setItem("uvs_" + k, JSON.stringify(v)); } catch {} } };
+const node = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ENDPOINT = (window.UVS_CONFIG || {}).ENDPOINT || "";
+
+/* мова: українська й російська локалі бачать українську, решта англійську */
+const auto = /^(uk|ru)/i.test((navigator.languages || [navigator.language])[0] || "uk") ? "uk" : "en";
+let lang = new URLSearchParams(location.search).get("lang") || store.get("lang", auto);
+if (!window.UVS_TEXT[lang]) lang = "uk";
+let T = window.UVS_TEXT[lang], pane = "road", kind = 0, riderAt = 0, bingo = store.get("bingo", []);
+
+const link = (text, url, cls) => url.startsWith("#")
+  ? node("button", { className: cls, textContent: text, onclick: () => jump(url.slice(1)) })
+  : node("a", { className: cls, textContent: text, href: url, ...(url.startsWith("mailto") ? {} : { target: "_blank", rel: "noopener" }) });
+
+function jump(id) {
+  if ($("#dlg").open) $("#dlg").close();
+  if (T.stops[id]) { show("road"); openStop(id); } else show(id);
+}
+
+function render() {
+  T = window.UVS_TEXT[lang];
+  document.documentElement.lang = lang; document.title = T.title;
+  $$("[data-t]").forEach(e => e.textContent = T[e.dataset.t]);
+  $$("[data-f]").forEach(e => e.textContent = T.f[e.dataset.f]);
+  $("#logo img").src = lang === "en" ? "assets/uvs-en.png" : "assets/uvs-dark.png";
+  $("#logo img").alt = lang === "en" ? "Ukrainian Volunteer Service" : "Українська Волонтерська Служба";
+  $("#logo").href = T.us.find(u => /volunteer\.country\/(en)?\?/.test(u[1]))[1];
+  $("#lang").textContent = T.otherLang; $("#lang").lang = lang === "uk" ? "en" : "uk";
+  $("#mono").textContent = T.mono; $("#mono").href = T.monoUrl; $("#dX").textContent = T.close;
+  $("#nav").replaceChildren(...Object.entries(T.nav).map(([k, v]) => node("button", { textContent: v, onclick: () => show(k) })));
+  $("#us").replaceChildren(...T.us.map(([t, u]) => node("li", {}, link(t, u, ""))));
+  $("#stops").replaceChildren(...T.order.map((id, i) => node("button", { className: "stop", onclick: () => ride(i, id) },
+    node("img", { src: `assets/g${T.stops[id].icon}.svg`, alt: "" }), T.stops[id].name)));
+  $("#kinds").replaceChildren(...T.adKinds.map((k, i) => node("button", { type: "button", textContent: k, onclick: () => { kind = i; kinds(); $("#adText").focus(); } })));
+  $("#adText").placeholder = T.adPh; $("#adText").setAttribute("aria-label", T.adsTitle);
+  kinds(); drawBingo(); show(pane); layout();
+}
+function show(id) {
+  pane = T.nav[id] ? id : "road";
+  $$(".pane").forEach(p => p.hidden = p.dataset.p !== pane);
+  [...$("#nav").children].forEach((b, i) => Object.keys(T.nav)[i] === pane ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (pane === "road") layout();
+}
+
+/* ---- дорожня карта: серце їде доріжкою до обраної зупинки ---- */
+let at = [];
+function layout() {
+  const box = $("#track"), W = box.clientWidth, H = box.clientHeight;
+  if (!W || !H) return;
+  const gap = H / 4, y = i => gap * (i + .24), r = gap / 2, L = r + 2, R = W - r - 2;
+  $("#rail").setAttribute("d", `M -30 ${y(0)} H ${R} A ${r} ${r} 0 0 1 ${R} ${y(1)} H ${L} A ${r} ${r} 0 0 0 ${L} ${y(2)} H ${R} A ${r} ${r} 0 0 1 ${R} ${y(3)} H ${W / 2}`);
+  const xs = [.28, .72], pos = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 2], [1, 2]].map(([c, q]) => [xs[c] * W, y(q)]); pos.push([W / 2, y(3)]);
+  [...$("#stops").children].forEach((b, i) => { b.style.left = pos[i][0] + "px"; b.style.top = pos[i][1] + "px"; });
+  // довжина доріжки до кожної зупинки
+  const rail = $("#rail"), total = rail.getTotalLength(); at = pos.map(() => 0); const best = pos.map(() => 1e9);
+  for (let d = 0; d <= total; d += 3) { const p = rail.getPointAtLength(d); pos.forEach((q, i) => { const e = Math.hypot(p.x - q[0], p.y - q[1]); if (e < best[i]) { best[i] = e; at[i] = d; } }); }
+  place(riderAt ? Math.min(riderAt, total) : 46);
+}
+function place(d) { riderAt = d; const p = $("#rail").getPointAtLength(d); $("#rider").setAttribute("x", p.x - 17); $("#rider").setAttribute("y", p.y - 17); }
+let riding = 0;
+function ride(i, id) {
+  const from = riderAt, to = at[i], dur = calm ? 0 : Math.min(850, 250 + Math.abs(to - from) * .7), t0 = performance.now(), me = ++riding;
+  if (!dur || Math.abs(to - from) < 4) { place(to); return openStop(id); }
+  (function step(now) {
+    if (me !== riding) return;
+    const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    place(from + (to - from) * e);
+    t < 1 ? requestAnimationFrame(step) : openStop(id);
+  })(t0);
+}
+function sheet(icon, title, ...body) {
+  $("#dI").src = `assets/g${icon}.svg`; $("#dT").textContent = title; $("#dB").replaceChildren(...body.filter(Boolean));
+  if (!$("#dlg").open) $("#dlg").showModal();
+  $("#dlg").scrollTop = 0;
+}
+function openStop(id) {
+  const s = T.stops[id], [first, ...rest] = s.links;
+  sheet(s.icon, s.name, node("p", { textContent: s.text }),
+    s.steps && node("ol", {}, ...s.steps.map(t => node("li", { textContent: t }))),
+    s.after && node("p", { textContent: s.after }),
+    link(first[0], first[1], "big"),
+    rest.length ? node("ul", { className: "links" }, ...rest.map(([t, u]) => node("li", {}, link(t, u, "")))) : null);
+}
+$("#dX").onclick = () => $("#dlg").close();
+$("#dlg").onclick = e => { if (e.target === $("#dlg")) $("#dlg").close(); };
+
+/* ---- бінго ---- */
+function drawBingo() {
+  $("#grid").replaceChildren(...T.bingo.map(([short, full, url], i) => {
+    const b = node("button", { textContent: short, onclick: () => {
+      const on = bingo.includes(i);
+      sheet(on ? 591 : 597, short, node("p", { textContent: full }), url && link(T.openLink, url, "big"),
+        node("button", { className: "big", style: "background:var(--y);color:var(--k)", textContent: on ? T.undo : T.done, onclick: () => {
+          bingo = on ? bingo.filter(x => x !== i) : [...bingo, i]; store.set("bingo", bingo); $("#dlg").close(); drawBingo();
+        } }));
+    } });
+    b.setAttribute("aria-pressed", bingo.includes(i)); b.setAttribute("aria-label", full); return b;
+  }));
+  const row = [0, 1, 2, 3].some(r => [0, 1, 2, 3].every(c => bingo.includes(r * 4 + c)));
+  $("#bHint").textContent = bingo.length === 16 ? T.bingoAll : row ? T.bingoRow : T.bingoHint;
+  $("#bHint").style.fontWeight = row ? 700 : "";
+}
+
+/* ---- надсилання: повтор з тим самим id не створює дубля ---- */
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 40);
+async function post(data) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+let queue = store.get("queue", []), flushing = false;
+async function flush() {
+  if (!ENDPOINT || flushing || !queue.length) return;
+  flushing = true;
+  try { while (queue.length) { const r = await post(queue[0]); if (!r.ok && r.error === "server") break; queue.shift(); store.set("queue", queue); } } catch {}
+  flushing = false;
+  if (!queue.length && $("#cOk").dataset.wait) { delete $("#cOk").dataset.wait; $("#okP").textContent = T.sentText.replace("{city}", $("#cOk").dataset.city); }
+}
+addEventListener("online", flush); document.addEventListener("visibilitychange", () => document.hidden || flush()); setInterval(flush, 20000);
+
+const fail = (id, text) => { const e = $(id); e.textContent = text; e.hidden = false; e.scrollIntoView({ block: "nearest" }); };
+let cardId = uid(), adId = uid();
+$("#cardForm").onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), v = k => String(f.get(k) || "").trim();
+  $("#cErr").hidden = true;
+  if (!v("name") || !v("city") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail("#cErr", T.errFields);
+  if (!f.get("consent")) return fail("#cErr", T.errConsent);
+  if (!ENDPOINT) return fail("#cErr", T.errOff);
+  const data = { type: "contact", id: cardId, name: v("name"), email: v("email"), org: v("org"), city: v("city"), lang, consent: true, website: v("website") };
+  const btn = $("#cSend"); btn.disabled = true; btn.textContent = T.sending;
+  let wait = false, bad = "";
+  try { const r = await post(data); if (!r.ok) bad = r.error === "fields" ? T.errFields : T.errServer; }
+  catch { queue.push(data); store.set("queue", queue); wait = true; }
+  btn.disabled = false; btn.textContent = T.send;
+  if (bad) return fail("#cErr", bad);
+  cardId = uid(); e.target.reset(); e.target.hidden = true;
+  const ok = $("#cOk"); ok.hidden = false; ok.dataset.city = data.city; if (wait) ok.dataset.wait = 1;
+  $("#okT").textContent = wait ? T.cardTitle : T.sentTitle; $("#okP").textContent = wait ? T.queued : T.sentText.replace("{city}", data.city);
+  if (!bingo.includes(6) && !wait) { bingo.push(6); store.set("bingo", bingo); drawBingo(); }
+};
+$("#cAgain").onclick = () => { $("#cOk").hidden = true; $("#cardForm").hidden = false; };
+
+function kinds() { [...$("#kinds").children].forEach((b, i) => b.setAttribute("aria-pressed", i === kind)); $("#kind").textContent = T.adKinds[kind]; }
+$("#adForm").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("#adText").value.trim(); $("#aErr").hidden = true;
+  if (text.length < 4) return fail("#aErr", T.adErr);
+  if (!ENDPOINT) return fail("#aErr", T.adOff);
+  const btn = $("#aSend"); btn.disabled = true; btn.textContent = T.sending;
+  let ok = false;
+  try { ok = (await post({ type: "ad", id: adId, text: T.adKinds[kind] + " " + text, website: new FormData(e.target).get("website") })).ok; } catch {}
+  btn.disabled = false; btn.textContent = T.adSend;
+  if (!ok) return fail("#aErr", T.adServer);
+  adId = uid(); e.target.reset(); e.target.hidden = true; $("#aOk").hidden = false;
+};
+$("#aAgain").onclick = () => { $("#aOk").hidden = true; $("#adForm").hidden = false; };
+document.querySelector(".tear").append(...Array.from({ length: 8 }, () => node("i", { textContent: "УВС" })));
+$("#cities").append(...(window.CITIES || []).map(c => node("option", { value: c })));
+
+$("#lang").onclick = () => { lang = lang === "uk" ? "en" : "uk"; store.set("lang", lang); riderAt = 0; render(); };
+const playIntro = () => { $("#hub").inert = true; window.UVS_INTRO(T, calm, () => { $("#hub").inert = false; store.set("seen", true); layout(); }); };
+$("#replay").onclick = playIntro;
+new ResizeObserver(layout).observe($("#track"));
+
+render();
+const hash = location.hash.slice(1);
+if (hash && (T.nav[hash] || T.stops[hash])) jump(hash);
+else if (!store.get("seen", false)) playIntro();
+flush();
+})();
+</script>
+</body>
+</html>

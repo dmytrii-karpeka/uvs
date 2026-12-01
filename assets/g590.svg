@@ -1,0 +1,18 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" fill="none">
+<g clip-path="url(#clip0_790_201)">
+<path d="M1.43231 -3.97397H505.813V503.448H1.43231V-3.97397Z" fill="white"/>
+<path d="M1.38037 165.255C140.745 165.255 253.708 89.474 253.708 -4H1.38037V165.255Z" fill="#FDDA24"/>
+<path d="M253.62 -3.97397C253.62 89.5 366.583 165.281 505.932 165.281V-3.97397H253.62Z" fill="#FDDA24"/>
+<path d="M1.38019 334.542C140.745 334.542 253.708 258.755 253.708 165.281H1.38019V334.542Z" fill="#FDDA24"/>
+<path d="M253.62 165.281C253.62 258.755 366.583 334.542 505.932 334.542V165.281H253.62Z" fill="#FDDA24"/>
+<path d="M1.38019 503.802C140.745 503.802 253.708 428.016 253.708 334.542H1.38019V503.802Z" fill="#FDDA24"/>
+<path d="M253.62 334.542C253.62 428.016 366.583 503.802 505.932 503.802V334.542H253.62Z" fill="#FDDA24"/>
+</g>
+<defs>
+<clipPath id="clip0_790_201">
+<rect width="500" height="500" fill="white"/>
+</clipPath>
+</defs>
+</svg>

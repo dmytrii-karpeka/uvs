@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" fill="none">
+<g clip-path="url(#clip0_790_176)">
+<path d="M550 -50H-50V550H550V-50Z" fill="white"/>
+<path d="M249 250.974C387.624 250.974 500 138.61 500 0C361.366 1.96734 250.571 115.934 252.534 254.559C254.461 390.413 364.138 500.074 500 502C500 363.385 387.634 251.005 249 250.974Z" fill="#6394F2"/>
+<path d="M249 251C249 112.376 136.621 0 -2 0C-2 138.624 110.379 251 249 251C110.379 251 -2 363.376 -2 502C136.611 501.974 248.974 389.613 249 251Z" fill="#6394F2"/>
+</g>
+<defs>
+<clipPath id="clip0_790_176">
+<rect width="500" height="500" fill="white"/>
+</clipPath>
+</defs>
+</svg>

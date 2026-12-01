@@ -1,0 +1,13 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" fill="none">
+<g clip-path="url(#clip0_790_192)">
+<path d="M0 248.997C0 387.073 111.931 499 250 499V-1C111.931 -1 0 110.927 0 248.997Z" fill="#FDDA24"/>
+<path d="M500 248.997C500 110.927 388.071 -1 250 -1V499C388.071 499 500 387.073 500 248.997Z" fill="#6394F2"/>
+</g>
+<defs>
+<clipPath id="clip0_790_192">
+<rect width="500" height="500" fill="white"/>
+</clipPath>
+</defs>
+</svg>

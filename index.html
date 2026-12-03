@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3C50F5">
 <meta name="robots" content="noindex">
+<!-- Google Analytics 4: спільний ресурс «Лендинги УВС» (G-2Y6CC1KNY6); кожен лендинг підписується параметром landing -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2Y6CC1KNY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-2Y6CC1KNY6", { landing: "isar_forum" });
+  function track(name, params) { gtag("event", name, Object.assign({ landing: "isar_forum" }, params)); }  // без персональних даних
+</script>
 <title>УВС на Форумі</title>
 <link rel="icon" href="assets/g591.svg" type="image/svg+xml">
 <link rel="preload" href="assets/NAMU-1850.ttf" as="font" type="font/ttf" crossorigin>
@@ -340,6 +349,7 @@ $("#cardForm").onsubmit = async e => {
   catch { queue.push(data); store.set("queue", queue); wait = true; }
   btn.disabled = false; btn.textContent = T.send;
   if (bad) return fail("#cErr", bad);
+  track("contact_submit", { queued: wait });
   cardId = uid(); e.target.reset(); e.target.hidden = true;
   const ok = $("#cOk"); ok.hidden = false; ok.dataset.city = data.city; if (wait) ok.dataset.wait = 1;
   $("#okT").textContent = wait ? T.cardTitle : T.sentTitle; $("#okP").textContent = wait ? T.queued : T.sentText.replace("{city}", data.city);
@@ -358,6 +368,7 @@ $("#adForm").onsubmit = async e => {
   try { ok = (await post({ type: "ad", id: adId, text: T.adKinds[kind] + " " + text, website: new FormData(e.target).get("website") })).ok; } catch {}
   btn.disabled = false; btn.textContent = T.adSend;
   if (!ok) return fail("#aErr", T.adServer);
+  track("ad_submit");
   adId = uid(); e.target.reset(); e.target.hidden = true; $("#aOk").hidden = false;
 };
 $("#aAgain").onclick = () => { $("#aOk").hidden = true; $("#adForm").hidden = false; };
